@@ -1,0 +1,35 @@
+# PACT
+
+> A tiny contract for agent-initiated payments: quote, consent, commit, receipt, chained by digests.
+> A receipt is not proof. The chain is. MIT, Node.js 20+, zero dependencies.
+
+## Use this when
+
+An agent is about to spend money and the transaction may need to be checked later by somebody who
+does not trust the agent or the merchant.
+
+## The four steps
+
+- quote: exact terms + offer_digest. No effects.
+- consent: approval bound to that exact offer_digest. No effects.
+- commit: offer_digest + consent_digest + idempotency key. One effect, exactly once.
+- receipt: reference + settled amount + optional provider_assertion.
+
+## Key files
+
+- [SPEC.md](SPEC.md): the wire format and every rejection rule.
+- [pact.mjs](pact.mjs): the reference CLI (demo, verify, vectors).
+- [vectors/](vectors): executable conformance vectors.
+- [SKILL.md](SKILL.md): the agent-facing summary.
+- [schema/pact.schema.json](schema/pact.schema.json): JSON Schema for a trail.
+
+## Commands
+
+- `node pact.mjs demo`: build a full example trail offline.
+- `node pact.mjs verify trail.json [--policy policy.json] [--json]`: verify, exit 0 or 1.
+- `node pact.mjs vectors`: run the conformance suite.
+
+## Boundaries
+
+No payment rail, no identity, no registry, no account, no telemetry, no hosted service. A digest
+binds content, not a person. A receipt is not proof of settlement.

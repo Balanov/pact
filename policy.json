@@ -1,0 +1,7 @@
+{
+  "max_amount": 500,
+  "currency": "EUR",
+  "require_consent": true,
+  "require_idempotency": true,
+  "allowed_merchants": []
+}

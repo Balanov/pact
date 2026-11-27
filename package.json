@@ -1,0 +1,35 @@
+{
+  "name": "pact-protocol",
+  "version": "0.1.0",
+  "description": "A tiny contract for agent-initiated payments: quote, consent, commit, receipt.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Balanov/pact.git"
+  },
+  "type": "module",
+  "bin": {
+    "pact": "./pact.mjs"
+  },
+  "exports": "./pact.mjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "demo": "node pact.mjs demo",
+    "verify": "node pact.mjs verify examples/trail.json",
+    "vectors": "node pact.mjs vectors"
+  },
+  "keywords": [
+    "agents",
+    "agent-payments",
+    "agentic-commerce",
+    "a2a",
+    "payments",
+    "protocol",
+    "attestation",
+    "local-first"
+  ],
+  "author": "Anton Balanov",
+  "license": "MIT"
+}

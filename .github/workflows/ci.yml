@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ['20', '24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --check pact.mjs
+      - run: npm test
+      - run: node pact.mjs vectors
+      - run: node pact.mjs demo --out examples/trail.json
+      - run: node pact.mjs verify examples/trail.json
+      - run: npm pack --dry-run

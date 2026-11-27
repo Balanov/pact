@@ -1,0 +1,65 @@
+{
+  "name": "expired",
+  "expect": "invalid",
+  "policy": {},
+  "trail": {
+    "kind": "trail",
+    "version": "0.1.0",
+    "steps": [
+      {
+        "kind": "offer",
+        "merchant": "https://shop.example",
+        "currency": "EUR",
+        "items": [
+          {
+            "sku": "KB-87",
+            "qty": 1,
+            "unit_price": 129,
+            "name": "Keyboard 87"
+          },
+          {
+            "sku": "CABLE-2M",
+            "qty": 2,
+            "unit_price": 8.5,
+            "name": "Cable 2m"
+          }
+        ],
+        "expires_at": "2020-01-01T00:00:00Z",
+        "idempotency_key": null,
+        "created_at": "2026-01-01T00:00:00Z",
+        "offer_digest": "sha256:554504da40d49ba44873393d84aade17deb6f067efae3c02767a2c4e560d5b6b",
+        "prev_digest": null
+      },
+      {
+        "kind": "consent",
+        "offer_digest": "sha256:554504da40d49ba44873393d84aade17deb6f067efae3c02767a2c4e560d5b6b",
+        "approver": "user:local",
+        "decided_at": "2026-01-01T00:00:00Z",
+        "scope": "commit",
+        "consent_digest": "sha256:8e5a02b35a8d4595928bc9235dd4fc7c56dac3fe4b7c6e93e3ef1861ed3fbe0c",
+        "prev_digest": "sha256:554504da40d49ba44873393d84aade17deb6f067efae3c02767a2c4e560d5b6b"
+      },
+      {
+        "kind": "commit",
+        "offer_digest": "sha256:554504da40d49ba44873393d84aade17deb6f067efae3c02767a2c4e560d5b6b",
+        "consent_digest": "sha256:8e5a02b35a8d4595928bc9235dd4fc7c56dac3fe4b7c6e93e3ef1861ed3fbe0c",
+        "idempotency_key": "idem-0001",
+        "at": "2026-01-01T00:00:00Z",
+        "commit_digest": "sha256:7b5e1d2d689e0944c57104e3771a5966bb99eaa4a0d0d235cca7b144ff7624a5",
+        "prev_digest": "sha256:8e5a02b35a8d4595928bc9235dd4fc7c56dac3fe4b7c6e93e3ef1861ed3fbe0c"
+      },
+      {
+        "kind": "receipt",
+        "commit_digest": "sha256:7b5e1d2d689e0944c57104e3771a5966bb99eaa4a0d0d235cca7b144ff7624a5",
+        "merchant": "https://shop.example",
+        "reference": "PSP-REF-0001",
+        "settled_amount": 146,
+        "currency": "EUR",
+        "at": "2026-01-01T00:00:00Z",
+        "provider_assertion": null,
+        "receipt_digest": "sha256:ab8b362f26280e9c87b5b89d2bf4a4b01bf9b8495675a170a4c55f8d273d7978",
+        "prev_digest": "sha256:7b5e1d2d689e0944c57104e3771a5966bb99eaa4a0d0d235cca7b144ff7624a5"
+      }
+    ]
+  }
+}
