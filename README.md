@@ -1,72 +1,55 @@
 <div align="center">
-  <img src="docs/readme/hero.png" alt="PACT: quote, consent, commit, receipt - each step hashed and chained to the one before it" width="100%">
-</div>
-
-<div align="center">
-  <h1>PACT</h1>
-  <p><strong>A tiny contract for agent-initiated payments.</strong></p>
-  <p>quote · consent · commit · receipt — chained by digests</p>
+  <img src="docs/readme/hero.png" alt="PACT: quote, consent, commit, receipt, each step hashed and chained to the one before it" width="100%">
+  <p><strong>The contract between an agent that spends money and a merchant that takes it.</strong></p>
+  <p>four steps · canonical JSON · SHA-256 · zero dependencies · MIT</p>
   <p>
     <a href="#run">Run</a> ·
-    <a href="#the-loop">The loop</a> ·
-    <a href="SPEC.md">Specification</a> ·
-    <a href="#vectors">Conformance vectors</a> ·
-    <a href="#adopt">Adopt it</a> ·
+    <a href="SPEC.md">Spec</a> ·
+    <a href="#conformance">Conformance</a> ·
+    <a href="#benchmarks">Benchmarks</a> ·
+    <a href="#machine-readable">Machine-readable</a> ·
     <a href="#boundaries">Boundaries</a> ·
     <a href="README_RU.md">Русский</a>
   </p>
 </div>
 
-<div align="center">
-  <p><strong>A receipt is not proof. The chain is.</strong></p>
-</div>
+An agent can buy things. Nobody can check afterwards what it agreed to.
 
-An agent that can spend money needs one thing the current stack does not give it: a way for
-somebody else to check, later, that what happened is what was agreed.
-
-PACT is that format. A merchant states exact terms, the payer approves those exact terms, the
-agent commits once against them, and the merchant returns a receipt — with every step hashed and
-chained to the one before it. Any verifier can replay the trail and decide whether it is genuine,
-without trusting the agent, the merchant, or the machine in between.
-
-It is a **format**, not a service: no account, no registry, no hosted proxy, no telemetry, no
-payment rail.
+PACT fixes that with four steps. The merchant quotes exact terms. The payer approves that exact
+quote. The agent commits once against it. The merchant returns a receipt. Every step is hashed and
+carries the digest of the step before it, so a third party can replay the trail offline, in any
+language, without trusting the agent, the merchant or the machine in between.
 
 ## The loop
 
 ```text
-quote    exact offer + offer_digest        no effects
+quote    exact terms + offer_digest        no effects
 consent  approval bound to that digest      no effects
 commit   offer_digest + consent_digest      one effect, exactly once
 receipt  reference + settled amount         evidence, not proof
 ```
 
-Each step carries `prev_digest` — the digest of the step before it. Change one amount anywhere
-and the chain stops verifying. That single property is what turns "the agent said it bought this"
-into something a third party can check.
+<img src="docs/readme/protocol.svg" alt="PACT: quote, consent, commit, receipt, each step carrying the digest of the step before it" width="100%">
+
+The binding is the point. A consent approves one offer_digest and no other. A receipt has to settle
+the quoted total, or the trail does not verify. A commit carries an idempotency key, so it happens
+once.
 
 ## Run
-
-No dependencies, no build, no account. Node.js 20+.
 
 ```bash
 git clone https://github.com/Balanov/pact
 cd pact
 
-node pact.mjs demo                        # build a full trail offline
-node pact.mjs verify examples/trail.json  # -> VERIFIED
-node pact.mjs vectors                     # conformance suite
+node pact.mjs demo                         # build a full trail offline
+node pact.mjs verify examples/trail.json   # -> VERIFIED
+node pact.mjs vectors                      # conformance suite
+node pact.mjs bench                        # measured numbers
 ```
 
-Try to break it — the policy file states what the verifier is allowed to allow:
+Node.js 20+. No install step, no dependencies, no account.
 
-```bash
-node pact.mjs verify examples/trail.json --policy policy.json
-```
-
-## The wire format
-
-One offer, one approval, one commit, one receipt — all JSON, all content-addressed:
+## Wire format
 
 ```json
 {
@@ -79,59 +62,31 @@ One offer, one approval, one commit, one receipt — all JSON, all content-addre
 }
 ```
 
-The approval names the offer it approves. The commit names both. The receipt names the commit it
-settles, and the settled amount must equal the quoted total — a verifier rejects it otherwise.
-Full rules: [SPEC.md](SPEC.md).
+Digests are SHA-256 over a canonical JSON encoding: keys sorted, no whitespace, UTF-8, integers
+without a fractional part. That is spelled out in [SPEC.md](SPEC.md) so a port in another language
+lands on the same bytes.
 
-## Why this exists now
+## Conformance
 
-Agent-initiated commerce is being built faster than it is being made checkable. The formats that
-describe how an agent *talks* to a shop are numerous; the format that describes how a payment
-was *authorised and executed* barely exists, and the few projects in the space are large and
-opinionated.
-
-PACT takes the narrowest possible position: four steps, canonical JSON, SHA-256, and rules a
-verifier can apply offline. If your agent, your merchant and your auditor all speak PACT, the
-trail can be checked by anyone, forever, with no shared infrastructure.
-
-## Conformance vectors
-
-`vectors/` holds five executable vectors — one valid trail and four rejected ones (expired
-offer, tampered amount, missing consent, policy violation).
+[vectors/](vectors) holds five executable vectors. One is valid, four must be rejected: expired
+offer, tampered amount, missing consent, policy violation.
 
 ```bash
 node pact.mjs vectors
 ```
 
-Implement it in another language and check yourself against the same vectors. They are the
-definition of conformance, not examples of it.
-
-## Adopt it
-
-PACT is designed to be copied, not to be depended on.
-
-**Implement a merchant** — four operations and a digest. Read [SPEC.md](SPEC.md), run the vectors.
-
-**Verify trails** — offline, fail-closed, no network. `node pact.mjs verify` is a few hundred
-lines; a Go or Rust port is a weekend.
-
-**Build a domain instance** — this repository is a **GitHub template**. Fork it, rename it for
-your domain, keep the vectors, and publish. Instantiation is expected, not forbidden:
-
-```bash
-gh repo create my-pact-domain --public --template Balanov/pact
-```
-
-
+Two implementations already pass them unmodified: [attest](https://github.com/Balanov/attest) in Go
+and [pact-store](https://github.com/Balanov/pact-store) in Node. A third one is wanted, in any
+language: [pact#2](https://github.com/Balanov/pact/issues/2) has the details.
 
 ## Benchmarks
 
-[BENCHMARKS.md](BENCHMARKS.md) has the measured numbers: how fast a trail verifies, and how fast a
-tampered trail is rejected. Both come from `node pact.mjs bench`, and the benchmark runs in CI.
+[BENCHMARKS.md](BENCHMARKS.md) has the measured numbers: how fast a trail verifies and how fast a
+tampered trail is rejected. They come from `node pact.mjs bench`, and the benchmark runs in CI.
 
 ## Machine-readable
 
-The format is meant to be read by machines first. Everything below is generated, not prose:
+The format is meant to be read by machines first. Everything below is generated, not prose.
 
 - [manifest.json](manifest.json) - steps, digest rules, rejection codes, artifacts, endpoints
 - [schema/pact.schema.json](schema/pact.schema.json) - JSON Schema for a trail
@@ -143,35 +98,26 @@ The format is meant to be read by machines first. Everything below is generated,
 
 ## Boundaries
 
-PACT provides no payment rail, no card handling, no identity, no authorisation of the human
-payer, no refunds or disputes, no delivery, no registry, no account, no telemetry and no hosted
-service.
+PACT provides no payment rail, no card handling, no identity, no authorisation of the human payer,
+no refunds, no delivery, no registry, no account, no telemetry, no hosted service.
 
-- A receipt is **not** proof that money moved.
-- A provider assertion is **not** independent physical evidence.
-- A digest binds content, **not a person**.
-- A commit is **not** a settlement.
+- A receipt is not proof of settlement.
+- A provider_assertion is a reference to evidence held elsewhere, not that evidence.
+- A digest binds content, not a person.
+- A commit is not a payment.
+- An approver is an opaque identifier, not an identity claim.
 
-Implementations fail closed. On malformed input, on an unknown step, on a missing digest, on a
-policy violation — reject. Never guess.
-
-## Evidence
-
-Every number in this repository comes from a command you can rerun. `node pact.mjs vectors` prints
-the conformance result; `npm test` prints the unit results. Nothing here is asserted without a
-command behind it.
+Verifiers fail closed. Malformed input, unknown step kind, missing digest, policy violation: reject.
 
 ## Related
 
-- [LATCH](https://github.com/Balanov/latch) — the same four-step shape for agent↔service calls
-  that do not move money.
-- [verdict](https://github.com/Balanov/verdict) — semantic verification for agent tool calls.
-
-- [pact-conformance](https://github.com/Balanov/pact-conformance) — a GitHub Action that verifies a payment trail in CI and ships a badge.
-- [awesome-pact](https://github.com/Balanov/awesome-pact) — implementations, merchants, adapters and writing about verifiable agent payments. Add yours in one line.
-- [readiness-probe](https://github.com/Balanov/readiness-probe) — what an AI shopping agent can
-  actually read from a storefront.
+- [attest](https://github.com/Balanov/attest) - independent Go verifier, offline, fail-closed.
+- [pact-store](https://github.com/Balanov/pact-store) - reference merchant with a browser demo.
+- [pact-conformance](https://github.com/Balanov/pact-conformance) - GitHub Action that verifies a trail in CI.
+- [awesome-pact](https://github.com/Balanov/awesome-pact) - implementations, merchants, writing.
+- [LATCH](https://github.com/Balanov/latch) - the same shape for calls that move no money.
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Contributions welcome: [CONTRIBUTING.md](CONTRIBUTING.md).
+MIT. See [LICENSE](LICENSE). Port it, fork it, break the vectors on purpose and tell me which rule
+you broke: [CONTRIBUTING.md](CONTRIBUTING.md).
