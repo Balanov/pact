@@ -1,0 +1,51 @@
+<svg viewBox="0 0 1120 320" role="img" aria-labelledby="pact-protocol-title pact-protocol-desc" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto">
+  <title id="pact-protocol-title">The PACT payment trail</title>
+  <desc id="pact-protocol-desc">Four chained steps: a merchant quotes exact terms, the payer consents to that exact quote, the agent commits once against it with an idempotency key, and the merchant returns a receipt. Each step carries the digest of the step before it.</desc>
+  <defs>
+    <marker id="pact-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#7c7a72"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="320" fill="#f7f5f0"/>
+  <text x="32" y="52" font-family="Georgia, 'Times New Roman', serif" font-size="28" fill="#14171e">PACT</text>
+  <text x="32" y="80" font-family="'Segoe UI', system-ui, sans-serif" font-size="12" fill="#3a4256">quote, consent, commit, receipt. Every step hashed, every step chained to the one before it.</text>
+
+  <g font-family="'Segoe UI', system-ui, sans-serif">
+    <rect x="32" y="140" width="232" height="112" rx="8" fill="#ffffff" stroke="#2f6f5e" stroke-width="1.5"/>
+    <text x="148" y="184" font-size="16" font-weight="600" fill="#2f6f5e" text-anchor="middle">quote</text>
+    <text x="148" y="208" font-family="ui-monospace, 'Cascadia Mono', monospace" font-size="8" fill="#7c7a72" text-anchor="middle">offer_digest</text>
+    <text x="148" y="228" font-size="8" fill="#7c7a72" text-anchor="middle">exact terms, no effects</text>
+
+    <rect x="296" y="140" width="232" height="112" rx="8" fill="#ffffff" stroke="#2f6f5e" stroke-width="1.5"/>
+    <text x="412" y="184" font-size="16" font-weight="600" fill="#2f6f5e" text-anchor="middle">consent</text>
+    <text x="412" y="208" font-family="ui-monospace, 'Cascadia Mono', monospace" font-size="8" fill="#7c7a72" text-anchor="middle">consent_digest</text>
+    <text x="412" y="228" font-size="8" fill="#7c7a72" text-anchor="middle">bound to one quote</text>
+
+    <rect x="560" y="140" width="232" height="112" rx="8" fill="#ffffff" stroke="#c97b3f" stroke-width="1.5"/>
+    <text x="676" y="184" font-size="16" font-weight="600" fill="#c97b3f" text-anchor="middle">commit</text>
+    <text x="676" y="208" font-family="ui-monospace, 'Cascadia Mono', monospace" font-size="8" fill="#7c7a72" text-anchor="middle">commit_digest</text>
+    <text x="676" y="228" font-size="8" fill="#7c7a72" text-anchor="middle">one effect, once</text>
+
+    <rect x="824" y="140" width="232" height="112" rx="8" fill="#ffffff" stroke="#c97b3f" stroke-width="1.5"/>
+    <text x="940" y="184" font-size="16" font-weight="600" fill="#c97b3f" text-anchor="middle">receipt</text>
+    <text x="940" y="208" font-family="ui-monospace, 'Cascadia Mono', monospace" font-size="8" fill="#7c7a72" text-anchor="middle">receipt_digest</text>
+    <text x="940" y="228" font-size="8" fill="#7c7a72" text-anchor="middle">evidence, not proof</text>
+  </g>
+
+  <g stroke="#7c7a72" stroke-width="1.2" fill="none" marker-end="url(#pact-arrow)">
+    <path d="M264 196 H292"/>
+    <path d="M528 196 H556"/>
+    <path d="M792 196 H820"/>
+  </g>
+  <g font-family="ui-monospace, 'Cascadia Mono', monospace" font-size="8" fill="#7c7a72" text-anchor="middle">
+    <rect x="238" y="174" width="80" height="12" rx="2" fill="#f7f5f0"/>
+    <text x="278" y="183">prev_digest</text>
+    <rect x="502" y="174" width="80" height="12" rx="2" fill="#f7f5f0"/>
+    <text x="542" y="183">prev_digest</text>
+    <rect x="766" y="174" width="80" height="12" rx="2" fill="#f7f5f0"/>
+    <text x="806" y="183">prev_digest</text>
+  </g>
+
+  <line x1="32" y1="284" x2="1088" y2="284" stroke="#e9e3d6" stroke-width="1"/>
+  <text x="32" y="304" font-family="ui-monospace, 'Cascadia Mono', monospace" font-size="8" fill="#7c7a72" letter-spacing="1.4">CANONICAL JSON · SHA-256 · FAIL-CLOSED · MIT</text>
+</svg>

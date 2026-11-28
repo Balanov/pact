@@ -122,6 +122,25 @@ your domain, keep the vectors, and publish. Instantiation is expected, not forbi
 gh repo create my-pact-domain --public --template Balanov/pact
 ```
 
+
+
+## Benchmarks
+
+[BENCHMARKS.md](BENCHMARKS.md) has the measured numbers: how fast a trail verifies, and how fast a
+tampered trail is rejected. Both come from `node pact.mjs bench`, and the benchmark runs in CI.
+
+## Machine-readable
+
+The format is meant to be read by machines first. Everything below is generated, not prose:
+
+- [manifest.json](manifest.json) - steps, digest rules, rejection codes, artifacts, endpoints
+- [schema/pact.schema.json](schema/pact.schema.json) - JSON Schema for a trail
+- [llms.txt](llms.txt) - short index for agents
+- [llms-full.txt](llms-full.txt) - the full wire format in one file
+- [SKILL.md](SKILL.md) - the agent-facing summary
+- [AGENTS.md](AGENTS.md) - how to work in this repository
+- [vectors/](vectors) - executable conformance vectors
+
 ## Boundaries
 
 PACT provides no payment rail, no card handling, no identity, no authorisation of the human

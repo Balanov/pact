@@ -25,4 +25,5 @@ jobs:
       - run: node pact.mjs vectors
       - run: node pact.mjs demo --out examples/trail.json
       - run: node pact.mjs verify examples/trail.json
+      - run: node pact.mjs bench --rounds 3000
       - run: npm pack --dry-run

@@ -387,6 +387,41 @@ function main(argv) {
     process.stdout.write("trail written: " + out + "\n");
     return 0;
   }
+  if (command === "bench") {
+    const rounds = Number(flag(args, "rounds", 2000));
+    const trail = buildDemoTrail({});
+    const bytes = Buffer.byteLength(JSON.stringify(trail));
+    const t0 = process.hrtime.bigint();
+    let verified = 0;
+    for (let i = 0; i < rounds; i += 1) {
+      if (verifyTrail(trail, {}).ok) verified += 1;
+    }
+    const t1 = process.hrtime.bigint();
+    const tampered = JSON.parse(JSON.stringify(trail));
+    tampered.steps[3].settled_amount = 1;
+    const t2 = process.hrtime.bigint();
+    let detected = 0;
+    for (let i = 0; i < rounds; i += 1) {
+      if (!verifyTrail(tampered, {}).ok) detected += 1;
+    }
+    const t3 = process.hrtime.bigint();
+    const msValid = Number(t1 - t0) / 1e6;
+    const msTampered = Number(t3 - t2) / 1e6;
+    const out = {
+      rounds,
+      trail_bytes: bytes,
+      verified,
+      tampered_detected: detected,
+      verify_ms_total: Math.round(msValid * 1000) / 1000,
+      verify_ms_per_trail: Math.round((msValid / rounds) * 10000) / 10000,
+      verify_trails_per_sec: Math.round(rounds / (msValid / 1000)),
+      verify_mb_per_sec: Math.round((rounds * bytes / 1048576) / (msValid / 1000) * 100) / 100,
+      tamper_detect_ms_per_trail: Math.round((msTampered / rounds) * 10000) / 10000,
+      node: process.version,
+    };
+    process.stdout.write(JSON.stringify(out, null, 2) + "\n");
+    return verified === rounds && detected === rounds ? 0 : 1;
+  }
   if (command === "verify") {
     const path = args[0];
     if (!path) {

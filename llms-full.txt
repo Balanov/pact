@@ -1,0 +1,67 @@
+# PACT
+
+> A tiny contract for agent-initiated payments. quote, consent, commit, receipt. Every step hashed
+> and chained to the step before it. MIT.
+
+Full wire format, for agents that need the exact rules rather than the summary.
+
+## The four steps
+
+1. quote - the merchant states exact commercial terms. It carries offer_digest, the SHA-256 of its
+   own canonical form. No effects.
+2. consent - the payer approves one specific offer_digest. It carries consent_digest and may carry
+   an optional HMAC-SHA256 signature. No effects.
+3. commit - the agent submits offer_digest, consent_digest and an idempotency key. Exactly one
+   effect.
+4. receipt - the merchant returns a reference, the settled amount and the currency. It may carry
+   provider_assertion, a reference to evidence held elsewhere.
+
+## Canonical JSON
+
+Every digest is SHA-256 over a canonical JSON encoding of the step body:
+1. object keys sorted lexicographically;
+2. no insignificant whitespace;
+3. arrays keep their order;
+4. null members preserved, absent members absent;
+5. UTF-8 bytes.
+
+step_body is the step without its own digest field and without prev_digest. Binding fields
+(offer_digest inside a consent, consent_digest inside a commit, commit_digest inside a receipt) are
+content and stay in the body.
+
+Numbers follow JSON.stringify: an integral value prints without a fractional part, exponents print
+without a leading zero. An implementation in another language that disagrees on one of these rules
+will produce different digests and reject valid trails.
+
+## Chain
+
+Step N carries prev_digest, the digest of step N-1. The first step carries null.
+
+## Rejection codes
+
+A verifier rejects the whole trail on any of these:
+empty_trail, unknown_step_kind, digest_mismatch, chain_break, missing_consent,
+consent_not_bound_to_offer, receipt_without_commit, receipt_not_bound_to_commit, amount_mismatch,
+currency_mismatch, missing_idempotency_key, idempotency_reuse, offer_expired,
+consent_signature_invalid, policy_max_amount, policy_currency, policy_merchant_not_allowed,
+policy_missing_step.
+
+Policy comes from the verifier, never from the trail.
+
+## Boundaries
+
+No payment rail. No card handling. No identity. No authorisation of the human payer. No refunds.
+No delivery. No registry, no account, no telemetry, no hosted service.
+
+A receipt is not proof of settlement. A provider_assertion is a reference to evidence held
+elsewhere. A digest binds content, not a person. A commit is not a payment. An approver is an
+opaque identifier, not an identity claim.
+
+## Where to look
+
+- SPEC.md - the normative document
+- schema/pact.schema.json - JSON Schema for a trail
+- vectors/ - five executable conformance vectors
+- attest - independent Go verifier
+- pact-store - reference merchant
+- pact-conformance - GitHub Action
