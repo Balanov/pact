@@ -1,4 +1,8 @@
 <div align="center">
+  <img src="docs/readme/hero.png" alt="PACT: quote, consent, commit, receipt - each step hashed and chained to the one before it" width="100%">
+</div>
+
+<div align="center">
   <h1>PACT</h1>
   <p><strong>A tiny contract for agent-initiated payments.</strong></p>
   <p>quote · consent · commit · receipt — chained by digests</p>
