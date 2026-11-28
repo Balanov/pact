@@ -1,4 +1,6 @@
-# PACT
+# PACT - Protocol for Agent-initiated Commerce Transactions
+
+> Not the same project as PACT (Personal Agent Consent & Trust) by openpactprotocol/openpactprotocol.
 
 > A tiny contract for agent-initiated payments: quote, consent, commit, receipt, chained by digests.
 > A receipt is not proof. The chain is. MIT, Node.js 20+, zero dependencies.

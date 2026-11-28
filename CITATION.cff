@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use PACT in your work, please cite it as below."
-title: "PACT: a tiny contract for agent-initiated payments"
+title: "PACT (Protocol for Agent-initiated Commerce Transactions): a tiny contract for agent-initiated payments"
 abstract: "A four-step content-addressed contract between an agent that spends money and a merchant that takes it: quote, consent, commit, receipt, chained by digests."
 version: 0.1.0
 date-released: "2026-11-27"
@@ -16,3 +16,5 @@ keywords:
   - agentic-commerce
   - attestation
   - protocol
+
+  - protocol-for-agent-initiated-commerce-transactions

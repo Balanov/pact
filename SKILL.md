@@ -1,5 +1,7 @@
 # PACT — agent payment trail format
 
+> Protocol for Agent-initiated Commerce Transactions. Not the same project as PACT (Personal Agent Consent & Trust) by openpactprotocol/openpactprotocol.
+
 Use this when an agent is about to move money, and someone may later need to prove what was
 agreed, by whom, for how much, and exactly once.
 

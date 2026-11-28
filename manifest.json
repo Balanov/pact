@@ -1,5 +1,10 @@
 {
   "name": "pact",
+  "name_expansion": "Protocol for Agent-initiated Commerce Transactions",
+  "not_to_be_confused_with": {
+    "name": "PACT (Personal Agent Consent & Trust)",
+    "repo": "https://github.com/openpactprotocol/openpactprotocol"
+  },
   "version": "0.1.0",
   "wire_version": "0.1",
   "summary": "A tiny contract for agent-initiated payments.",

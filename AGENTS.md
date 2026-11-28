@@ -1,5 +1,7 @@
 # PACT contributor contract
 
+> Protocol for Agent-initiated Commerce Transactions. Not the same project as PACT (Personal Agent Consent & Trust) by openpactprotocol/openpactprotocol.
+
 ## Commands
 
 - Run tests: `npm test`

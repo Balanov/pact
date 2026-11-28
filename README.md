@@ -20,6 +20,10 @@ quote. The agent commits once against it. The merchant returns a receipt. Every 
 carries the digest of the step before it, so a third party can replay the trail offline, in any
 language, without trusting the agent, the merchant or the machine in between.
 
+> **On the name.** PACT here is Protocol for Agent-initiated Commerce Transactions: money, hashed and
+> chained. [PACT (Personal Agent Consent & Trust)](https://github.com/openpactprotocol/openpactprotocol)
+> is a different project with the same acronym, about permissions rather than money.
+
 ## The loop
 
 ```text

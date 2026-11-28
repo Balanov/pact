@@ -27,6 +27,10 @@ PACT — этот формат. Продавец называет точные �
 Это **формат**, а не сервис: без аккаунта, без реестра, без прокси, без телеметрии, без
 платёжной инфраструктуры.
 
+> **О названии.** Здесь PACT — это Protocol for Agent-initiated Commerce Transactions: деньги,
+> захешированные и связанные. [PACT (Personal Agent Consent & Trust)](https://github.com/openpactprotocol/openpactprotocol)
+> — другой проект с тем же акронимом, про разрешения, а не про деньги.
+
 ## Цикл
 
 ```text
