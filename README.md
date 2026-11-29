@@ -1,5 +1,6 @@
 <div align="center">
   <img src="docs/readme/hero.png" alt="PACT: quote, consent, commit, receipt, each step hashed and chained to the one before it" width="100%">
+  <p><a href="https://github.com/Balanov/pact/actions/workflows/ci.yml"><img src="https://github.com/Balanov/pact/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT license"></a> <a href="https://github.com/Balanov/pact"><img src="https://img.shields.io/github/stars/Balanov/pact?style=flat-square&label=stars" alt="Stars"></a></p>
   <p><strong>The contract between an agent that spends money and a merchant that takes it.</strong></p>
   <p>four steps · canonical JSON · SHA-256 · zero dependencies · MIT</p>
   <p>
@@ -120,6 +121,13 @@ Verifiers fail closed. Malformed input, unknown step kind, missing digest, polic
 - [pact-conformance](https://github.com/Balanov/pact-conformance) - GitHub Action that verifies a trail in CI.
 - [awesome-pact](https://github.com/Balanov/awesome-pact) - implementations, merchants, writing.
 - [LATCH](https://github.com/Balanov/latch) - the same shape for calls that move no money.
+
+## Related projects
+
+- [latch](https://github.com/Balanov/latch) - one tiny HTTPS contract between any agent and any service.
+- [readiness-probe](https://github.com/Balanov/readiness-probe) - measures what an AI shopping agent can actually read from a storefront.
+- [agent-roi](https://github.com/Balanov/agent-roi) - an open ROI calculator for agentic automation.
+- [priemka](https://github.com/Balanov/priemka) - acceptance gates for AI systems before production.
 
 ## License
 
