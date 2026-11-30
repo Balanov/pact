@@ -1,6 +1,6 @@
 <div align="center">
   <img src="docs/readme/hero.png" alt="PACT: quote, consent, commit, receipt, each step hashed and chained to the one before it" width="100%">
-  <p><a href="https://github.com/Balanov/pact/actions/workflows/ci.yml"><img src="https://github.com/Balanov/pact/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT license"></a> <a href="https://github.com/Balanov/pact"><img src="https://img.shields.io/github/stars/Balanov/pact?style=flat-square&label=stars" alt="Stars"></a></p>
+  <p><a href="https://github.com/Balanov/pact/actions/workflows/ci.yml"><img src="https://github.com/Balanov/pact/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT license"></a> <a href="https://github.com/Balanov/pact"><img src="https://img.shields.io/github/stars/Balanov/pact?style=flat-square&label=stars" alt="Stars"></a> <a href="https://www.npmjs.com/package/pact-agent-payments"><img src="https://img.shields.io/npm/v/pact-agent-payments.svg" alt="npm"></a></p>
   <p><strong>The contract between an agent that spends money and a merchant that takes it.</strong></p>
   <p>four steps · canonical JSON · SHA-256 · zero dependencies · MIT</p>
   <p>
@@ -43,6 +43,16 @@ once.
 ## Run
 
 ```bash
+npm i -g pact-agent-payments
+
+pact demo                         # build a full trail offline
+pact vectors                      # conformance suite
+pact bench                        # measured numbers
+```
+
+Or run it from a clone, with no install step at all:
+
+```bash
 git clone https://github.com/Balanov/pact
 cd pact
 
@@ -52,7 +62,7 @@ node pact.mjs vectors                      # conformance suite
 node pact.mjs bench                        # measured numbers
 ```
 
-Node.js 20+. No install step, no dependencies, no account.
+Node.js 20+. No dependencies, no account.
 
 ## Wire format
 
