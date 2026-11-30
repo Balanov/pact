@@ -139,6 +139,8 @@ Verifiers fail closed. Malformed input, unknown step kind, missing digest, polic
 - [agent-roi](https://github.com/Balanov/agent-roi) - an open ROI calculator for agentic automation.
 - [priemka](https://github.com/Balanov/priemka) - acceptance gates for AI systems before production.
 
+- [balanov.pro](https://balanov.pro/ai-agent-platform/) - the wider ecosystem: practical pages on AI agents, contracts and verification (in Russian).
+
 ## License
 
 MIT. See [LICENSE](LICENSE). Port it, fork it, break the vectors on purpose and tell me which rule
