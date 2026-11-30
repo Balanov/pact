@@ -1,5 +1,5 @@
 {
-  "name": "pact-protocol",
+  "name": "pact-agent-payments",
   "version": "0.1.0",
   "description": "A tiny contract for agent-initiated payments: quote, consent, commit, receipt.",
   "repository": {
