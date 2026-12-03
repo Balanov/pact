@@ -47,4 +47,6 @@ jobs:
       - name: Use an npm that supports trusted publishing
         run: npm install --global npm@latest
       - name: Publish to npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish --provenance --access public
