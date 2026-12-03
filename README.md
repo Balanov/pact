@@ -14,6 +14,18 @@
   </p>
 </div>
 
+**The problem.** An agent can spend money and hand you a receipt that nobody can check afterwards: every field in it was written by the agent itself.
+
+**What you get.**
+
+- Four steps - quote, consent, commit, receipt - each hashed and chained to the one before it.
+- A trail is under two kilobytes and verifies offline, in any language, with no server.
+- Conformance vectors: one valid trail and four that must be rejected.
+- A reference implementation in Node with zero runtime dependencies.
+- An independent verifier in Go, written against the vectors rather than the reference code.
+- A CI action that fails the build on any rejection.
+
+
 An agent can buy things. Nobody can check afterwards what it agreed to.
 
 PACT fixes that with four steps. The merchant quotes exact terms. The payer approves that exact
